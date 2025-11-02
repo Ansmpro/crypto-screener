@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #121212;
+  --foreground: #eaeaea;
 }
 
 @theme inline {
@@ -12,15 +12,208 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+}
+
+/* Hide TradingView watermark */
+a[href*="tradingview.com"] {
+  display: none !important;
+}
+
+div[style*="tradingview"] {
+  pointer-events: none;
+}
+
+/* Hide any links in chart containers */
+.tv-lightweight-charts a {
+  display: none !important;
+}
+
+/* React Grid Layout styles */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+  outline: 1px solid transparent;
+}
+
+/* Active/focused widget - green border */
+.react-grid-item:hover,
+.react-grid-item:active,
+.react-grid-item.react-draggable-dragging,
+.react-grid-item.resizing {
+  outline: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+.react-grid-item img {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Resize handles - continuous border around widget */
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  background: transparent;
+  z-index: 10;
+}
+
+/* Right handle - thin continuous border */
+.react-grid-item > .react-resizable-handle-e {
+  right: -3px;
+  top: -3px;
+  width: 6px;
+  height: calc(100% + 6px);
+  cursor: ew-resize;
+}
+
+.react-grid-item > .react-resizable-handle-e:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-right: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Bottom handle - thin continuous border */
+.react-grid-item > .react-resizable-handle-s {
+  bottom: -3px;
+  left: -3px;
+  width: calc(100% + 6px);
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.react-grid-item > .react-resizable-handle-s:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-bottom: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Bottom-right corner */
+.react-grid-item > .react-resizable-handle-se {
+  right: -3px;
+  bottom: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+  z-index: 11;
+}
+
+.react-grid-item > .react-resizable-handle-se:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-right: 3px solid rgba(239, 68, 68, 0.9);
+  border-bottom: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Bottom-left corner */
+.react-grid-item > .react-resizable-handle-sw {
+  left: -3px;
+  bottom: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+  z-index: 11;
+}
+
+.react-grid-item > .react-resizable-handle-sw:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-left: 3px solid rgba(239, 68, 68, 0.9);
+  border-bottom: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Top-right corner */
+.react-grid-item > .react-resizable-handle-ne {
+  right: -3px;
+  top: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+  z-index: 11;
+}
+
+.react-grid-item > .react-resizable-handle-ne:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-right: 3px solid rgba(239, 68, 68, 0.9);
+  border-top: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Top-left corner */
+.react-grid-item > .react-resizable-handle-nw {
+  left: -3px;
+  top: -3px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+  z-index: 11;
+}
+
+.react-grid-item > .react-resizable-handle-nw:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-left: 3px solid rgba(239, 68, 68, 0.9);
+  border-top: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Top handle - thin continuous border */
+.react-grid-item > .react-resizable-handle-n {
+  top: -3px;
+  left: -3px;
+  width: calc(100% + 6px);
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.react-grid-item > .react-resizable-handle-n:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-top: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Left handle - thin continuous border */
+.react-grid-item > .react-resizable-handle-w {
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: calc(100% + 6px);
+  cursor: ew-resize;
+}
+
+.react-grid-item > .react-resizable-handle-w:hover {
+  background: rgba(239, 68, 68, 0.6);
+  border-left: 3px solid rgba(239, 68, 68, 0.9);
+}
+
+/* Remove default resize handle indicators */
+.react-grid-item > .react-resizable-handle::after {
+  content: none;
+}
+
+.react-grid-item > .react-resizable-handle::before {
+  content: none;
+}
+
+.react-grid-item.resizing {
+  transition: none;
+  z-index: 100;
+  will-change: width, height;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 100;
+  will-change: transform;
+}
+
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+
+/* Hide placeholder completely */
+.react-grid-item.react-grid-placeholder {
+  background: transparent !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  display: none !important;
 }

@@ -1,0 +1,23 @@
+# Конфигурация Bun для максимальной производительности
+
+[install]
+# Использовать глобальный кэш для ускорения установки
+cache = "~/.bun/cache"
+
+# Не копировать файлы, использовать symlinks
+copyMode = "hardlink"
+
+# Оптимизация установки
+registry = "https://registry.npmjs.org/"
+dryRun = false
+
+[run]
+# Использовать встроенный транспиллер Bun
+bun = true
+
+# Hot reload
+hot = true
+
+[test]
+# Оптимизация тестирования
+preload = []
